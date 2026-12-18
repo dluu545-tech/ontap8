@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Tin Học 8 - Trường THCS Long Cang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --secondary: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-sub: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --exp-bg: #f0f9ff;
+      --exp-border: #bae6fd;
+      --exp-text: #0369a1;
+      --radius: 16px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] {
+      --primary: #3b82f6;
+      --primary-dark: #60a5fa;
+      --primary-light: #1e293b;
+      --secondary: #38bdf8;
+      --success: #22c55e;
+      --success-bg: #052e16;
+      --danger: #f87171;
+      --danger-bg: #450a0a;
+      --warning: #fbbf24;
+      --warning-bg: #451a03;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-sub: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --exp-bg: #0c4a6e;
+      --exp-border: #0284c7;
+      --exp-text: #e0f2fe;
+      --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+    }
+    body.reading-mode { font-size: 18px; line-height: 1.85; }
+    body.reading-mode .container { max-width: 820px; }
+    body.reading-mode .q-text { font-size: 1.25rem; }
+    body.reading-mode .opt-btn { font-size: 1.1rem; padding: 15px 18px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh;
+      transition: background-color 0.25s, color 0.25s;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 60%, #0ea5e9 100%);
+      color: #fff; padding: 14px 20px; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    [data-theme="dark"] .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #0369a1 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1080px; margin: 0 auto; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 42px; height: 42px; background: rgba(255,255,255,0.2);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .brand h1 { font-size: 1.08rem; font-weight: 700; }
+    .brand p { font-size: 0.78rem; opacity: 0.9; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tool-chip {
+      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 12px; border-radius: 999px; font-family: inherit; font-size: 0.82rem;
+      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .tool-chip:hover, .tool-chip.active { background: #fff; color: #1d4ed8; }
+    .student-badge {
+      background: rgba(255,255,255,0.22); padding: 6px 12px; border-radius: 999px;
+      font-size: 0.83rem; font-weight: 600; display: flex; align-items: center; gap: 8px;
+    }
+    .btn-switch {
+      background: #fff; color: #1d4ed8; border: none; padding: 3px 10px;
+      border-radius: 999px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .container { max-width: 1024px; margin: 22px auto; padding: 0 16px 64px; }
+    .login-wrapper { max-width: 520px; margin: 32px auto; }
+    .card {
+      background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 26px; border: 1px solid var(--border);
+    }
+    .login-header { text-align: center; margin-bottom: 22px; }
+    .login-emoji { font-size: 46px; margin-bottom: 6px; display: inline-block; }
+    .login-header h2 { font-size: 1.4rem; color: var(--primary-dark); font-weight: 800; margin-bottom: 6px; }
+    .login-header p { color: var(--muted); font-size: 0.9rem; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%; padding: 11px 14px; border: 2px solid var(--border); border-radius: 12px;
+      font-family: inherit; font-size: 0.95rem; color: var(--text); background: var(--card);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 12px; font-family: inherit; font-size: 0.94rem;
+      font-weight: 700; border: none; cursor: pointer; transition: all 0.2s;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: var(--card); color: var(--text); border: 2px solid var(--border); }
+    .btn-success { background: var(--success); color: #fff; }
+    .mode-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .mode-btn {
+      background: var(--card); border: 2px solid var(--border); border-radius: 14px;
+      padding: 13px 10px; text-align: center; cursor: pointer; font-family: inherit;
+    }
+    .mode-btn .m-icon { font-size: 22px; display: block; margin-bottom: 3px; }
+    .mode-btn .m-title { font-weight: 700; font-size: 0.94rem; color: var(--text); display: block; }
+    .mode-btn .m-sub { font-size: 0.76rem; color: var(--muted); }
+    .mode-btn.active { border-color: var(--primary); background: var(--primary-light); }
+    .mode-btn.active .m-title { color: var(--primary-dark); }
+    .toolbar {
+      background: var(--card); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 16px;
+      border: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+    }
+    .filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .filter-group select { width: auto; min-width: 240px; padding: 8px 12px; font-size: 0.88rem; }
+    .stats-pill { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill { padding: 5px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; }
+    .pill-blue { background: var(--primary-light); color: var(--primary-dark); }
+    .pill-green { background: var(--success-bg); color: var(--success); }
+    .pill-amber { background: var(--warning-bg); color: var(--warning); }
+    .progress-wrap { width: 100%; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); width: 0%; transition: width 0.3s ease; }
+    .q-map {
+      background: var(--card); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 16px;
+      border: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .q-dot {
+      width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid var(--border);
+      background: var(--card-sub); color: var(--text); font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .q-dot.current { outline: 2.5px solid var(--primary); outline-offset: 1px; background: var(--primary-light); color: var(--primary-dark); }
+    .q-dot.done { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .q-dot.correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .q-dot.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .q-card, .essay-card {
+      background: var(--card); border-radius: var(--radius); padding: 24px; margin-bottom: 16px;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .q-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .q-badge { background: var(--primary-light); color: var(--primary-dark); font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+    .q-num { font-weight: 800; color: var(--primary); font-size: 1.05rem; }
+    .q-text { font-size: 1.06rem; font-weight: 600; margin-bottom: 18px; }
+    .options-list { display: grid; gap: 10px; }
+    .opt-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+      text-align: left; padding: 13px 15px; border: 2px solid var(--border); border-radius: 12px;
+      background: var(--card); font-family: inherit; font-size: 0.96rem; color: var(--text); cursor: pointer;
+    }
+    .opt-left { display: flex; align-items: flex-start; gap: 12px; }
+    .opt-letter {
+      flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px; background: var(--bg);
+      font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center;
+    }
+    .opt-btn.selected { border-color: var(--primary); background: var(--primary-light); }
+    .opt-btn.selected .opt-letter { background: var(--primary); color: #fff; }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-bg); }
+    .opt-btn.correct .opt-letter { background: var(--success); color: #fff; }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-bg); }
+    .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+    .feedback-banner { margin-top: 14px; padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.94rem; }
+    .feedback-banner.ok { background: var(--success-bg); color: var(--success); }
+    .feedback-banner.bad { background: var(--danger-bg); color: var(--danger); }
+    .explanation { margin-top: 12px; padding: 13px 15px; background: var(--exp-bg); border: 1px solid var(--exp-border); border-radius: 10px; font-size: 0.92rem; color: var(--exp-text); }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    .nav-counter { font-weight: 700; color: var(--muted); font-size: 0.92rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0 20px; }
+    .preset-card { border: 2px solid var(--border); background: var(--card-sub); border-radius: 14px; padding: 14px; cursor: pointer; text-align: left; }
+    .preset-card:hover, .preset-card.active { border-color: var(--primary); background: var(--primary-light); }
+    .custom-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .score-summary-box { background: var(--card-sub); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.9rem; }
+    .result-box { background: linear-gradient(135deg, var(--primary-light) 0%, var(--card) 100%); border: 2px solid var(--primary); border-radius: var(--radius); padding: 24px; text-align: center; margin-bottom: 20px; }
+    .score-big { font-size: 2.5rem; font-weight: 800; color: var(--primary-dark); }
+    .essay-title { font-size: 1.1rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 10px; }
+    .essay-prompt { white-space: pre-line; margin-bottom: 14px; font-size: 0.96rem; }
+    .essay-guide { background: var(--card-sub); border-left: 4px solid var(--primary); padding: 16px 18px; border-radius: 0 12px 12px 0; margin-top: 14px; font-size: 0.93rem; display: none; }
+    .essay-guide.show { display: block; }
+    .essay-guide ul { padding-left: 20px; margin: 6px 0; }
+    .sync-status { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; text-align: center; background: var(--primary-light); color: var(--primary-dark); border: 1px solid var(--exp-border); }
+    .sync-status.success { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+    .sync-status.warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning); }
+    .hidden { display: none !important; }
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 20px; }
+    @media (max-width: 680px) { .mode-nav { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">💻</div>
+        <div>
+          <h1>ÔN TẬP TIN HỌC 8 (KNTT)</h1>
+          <p>Trường THCS Long Cang • Đề cương Học kỳ I (2026 - 2027)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="tool-chip" id="btnReading" onclick="toggleReadingMode()">📖 Chế độ đọc</button>
+        <button class="tool-chip" id="btnSound" onclick="toggleSound()">🔊 Âm thanh: Bật</button>
+        <button class="tool-chip" id="btnTheme" onclick="toggleTheme()">🌙 Giao diện tối</button>
+        <div id="userHeaderInfo" class="student-badge hidden">
+          <span id="studentDisplay">👤 Học sinh</span>
+          <button class="btn-switch" onclick="logoutStudent()">Đổi HS</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Màn hình đăng nhập -->
+    <section id="loginSection" class="login-wrapper">
+      <div class="card">
+        <div class="login-header">
+          <div class="login-emoji">🎓</div>
+          <h2>Chào mừng các em đến với góc ôn tập Tin học 8!</h2>
+          <p>Nhập <strong>Lớp</strong> và <strong>Họ tên</strong> của mình để bắt đầu luyện tập nhé.</p>
+        </div>
+        <div class="form-group">
+          <label for="classSelect">1. Chọn lớp của em:</label>
+          <select id="classSelect" onchange="onClassChange()">
+            <option value="">-- Chọn lớp --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="studentSelect">2. Chọn họ và tên trong danh sách:</label>
+          <select id="studentSelect" onchange="checkLoginReady()" disabled>
+            <option value="">-- Chọn lớp trước --</option>
+          </select>
+        </div>
+        <button id="startBtn" class="btn btn-primary" style="width:100%;" disabled onclick="startApp()">🚀 Bắt đầu ôn tập ngay</button>
+      </div>
+    </section>
+
+    <!-- Khu vực ôn tập chính -->
+    <section id="appSection" class="hidden">
+      <div class="mode-nav">
+        <button class="mode-btn active" id="tabPractice" onclick="switchMode('practice')">
+          <span class="m-icon">📖</span><span class="m-title">Luyện tập từng câu</span>
+        </button>
+        <button class="mode-btn" id="tabExam" onclick="switchMode('exam')">
+          <span class="m-icon">📝</span><span class="m-title">Kiểm tra thử (10 điểm)</span>
+        </button>
+        <button class="mode-btn" id="tabQuiz10" onclick="switchMode('quiz10')">
+          <span class="m-icon">🎲</span><span class="m-title">Trắc nghiệm 10 câu</span><span class="m-sub">Ngẫu nhiên • Thang 10đ</span>
+        </button>
+        <button class="mode-btn" id="tabEssay" onclick="switchMode('essay')">
+          <span class="m-icon">✍️</span><span class="m-title">Ôn tập Tự luận</span>
+        </button>
+      </div>
+
+      <!-- CHẾ ĐỘ 1: LUYỆN TẬP -->
+      <div id="practiceArea">
+        <div class="toolbar">
+          <div class="filter-group">
+            <label for="lessonFilter" style="font-weight:700; font-size:0.88rem;">Chủ đề:</label>
+            <select id="lessonFilter" onchange="onLessonFilterChange()">
+              <option value="all">Tất cả 42 câu</option>
+            </select>
+          </div>
+          <div class="stats-pill">
+            <span class="pill pill-blue" id="statDone">Đã làm: 0/42</span>
+            <span class="pill pill-green" id="statCorrect">Đúng: 0</span>
+            <button class="btn btn-success" style="padding:6px 13px; font-size:0.82rem;" onclick="savePracticeToSheet()">💾 Lưu ôn tập</button>
+            <button class="btn btn-outline" style="padding:6px 12px; font-size:0.82rem;" onclick="resetPractice()">🔄 Làm lại</button>
+          </div>
+          <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+        </div>
+        <div id="practiceSyncStatus" class="sync-status hidden" style="margin-bottom:14px;"></div>
+        <div class="q-map" id="practiceMap"></div>
+        <div id="singlePracticeCard"></div>
+        <div class="nav-bar">
+          <button class="btn btn-outline" id="btnPrevPractice" onclick="stepPractice(-1)">⬅️ Câu trước</button>
+          <span class="nav-counter" id="practiceCounter">Câu 1 / 42</span>
+          <button class="btn btn-primary" id="btnNextPractice" onclick="stepPractice(1)">Câu tiếp theo ➡️</button>
+        </div>
+      </div>
+
+      <!-- CHẾ ĐỘ 2: KIỂM TRA THỬ -->
+      <div id="examArea" class="hidden">
+        <div id="examSetupBox" class="card">
+          <h3 style="color:var(--primary-dark); font-size:1.2rem; margin-bottom:6px;">⚙️ Thiết lập đề kiểm tra thử (Thang điểm 10)</h3>
+          <div class="preset-grid">
+            <div class="preset-card active" onclick="applyPreset(28, 1)"><h4>📋 Đề chuẩn 7 TN - 3 TL</h4><p>28 câu TN (7,0đ) + 1 câu TL (3,0đ)</p></div>
+            <div class="preset-card" onclick="applyPreset(28, 3)"><h4>📝 Đề 7 TN - 3 TL (1đ/câu)</h4><p>28 câu TN (7,0đ) + 3 câu TL (3,0đ)</p></div>
+            <div class="preset-card" onclick="applyPreset(24, 2)"><h4>⚖️ Đề cân bằng 6 TN - 4 TL</h4><p>24 câu TN (6,0đ) + 2 câu TL (4,0đ)</p></div>
+            <div class="preset-card" onclick="applyPreset(20, 5)"><h4>🎯 Đề tổng hợp 5 TN - 5 TL</h4><p>20 câu TN (5,0đ) + 5 câu TL (5,0đ)</p></div>
+          </div>
+          <div class="custom-inputs">
+            <div><label>Số câu Trắc nghiệm (1 - 42):</label><input type="number" id="numMcqInput" min="1" max="42" value="28" oninput="updateExamPointPreview()" /></div>
+            <div><label>Số câu Tự luận (0 - 5):</label><input type="number" id="numEssayInput" min="0" max="5" value="1" oninput="updateExamPointPreview()" /></div>
+          </div>
+          <div class="score-summary-box" id="examPointPreview"></div>
+          <button class="btn btn-primary" style="width:100%; padding:13px;" onclick="startCustomExam()">🚀 Bắt đầu làm bài kiểm tra thử</button>
+        </div>
+
+        <div id="examRunBox" class="hidden">
+          <div id="examResultBox" class="result-box hidden">
+            <div style="font-size:2.2rem;" id="resultEmoji">🎉</div>
+            <h3 id="resultGreeting">Hoàn thành bài kiểm tra!</h3>
+            <div class="score-big" id="resultScore">0.00 / 10 điểm</div>
+            <p id="resultDetail" style="color:var(--muted); margin:8px 0 12px;"></p>
+            <div id="examSyncStatus" class="sync-status hidden" style="margin-bottom:14px;"></div>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-outline" onclick="backToExamSetup()">⚙️ Đổi cấu trúc đề</button>
+              <button class="btn btn-primary" onclick="startCustomExam()">🔄 Làm đề mới</button>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="stats-pill">
+              <span class="pill pill-blue" id="examProgressPill">Tiến độ: 0/0</span>
+              <span class="pill pill-amber" id="examStructurePill">Cấu trúc đề</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-outline" style="padding:6px 12px; font-size:0.82rem;" onclick="backToExamSetup()">↩️ Thoát đề</button>
+              <button class="btn btn-success" id="btnSubmitTop" style="padding:6px 14px; font-size:0.85rem;" onclick="submitCustomExam()">✅ Nộp bài</button>
+            </div>
+          </div>
+          <div class="q-map" id="examMap"></div>
+          <div id="singleExamCard"></div>
+          <div class="nav-bar">
+            <button class="btn btn-outline" id="btnPrevExam" onclick="stepExam(-1)">⬅️ Câu trước</button>
+            <span class="nav-counter" id="examCounter">Câu 1 / 29</span>
+            <button class="btn btn-primary" id="btnNextExam" onclick="stepExam(1)">Câu tiếp theo ➡️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHẾ ĐỘ 3: TRẮC NGHIỆM 10 CÂU -->
+      <div id="quiz10Area" class="hidden">
+        <div id="quiz10ResultBox" class="result-box hidden">
+          <div style="font-size:2.2rem;">🎉</div>
+          <h3>Hoàn thành bài kiểm tra 10 câu!</h3>
+          <div class="score-big" id="quiz10Score">0.00 / 10 điểm</div>
+          <p id="quiz10Detail" style="color:var(--muted); margin:8px 0 12px;"></p>
+          <div id="quiz10SyncStatus" class="sync-status hidden" style="margin-bottom:14px;"></div>
+          <button class="btn btn-primary" onclick="startRandom10Quiz()">🎲 Đề ngẫu nhiên mới (10 câu)</button>
+        </div>
+        <div class="toolbar">
+          <div class="stats-pill">
+            <span class="pill pill-blue" id="quiz10ProgressPill">Đã chọn: 0/10</span>
+            <span class="pill pill-amber">10 câu ngẫu nhiên • 1,0đ/câu</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline" style="padding:6px 12px; font-size:0.82rem;" onclick="startRandom10Quiz()">🎲 Đề mới</button>
+            <button class="btn btn-success" id="btnSubmitQuiz10Top" style="padding:6px 14px; font-size:0.85rem;" onclick="submitRandom10Quiz()">✅ Nộp bài</button>
+          </div>
+        </div>
+        <div class="q-map" id="quiz10Map"></div>
+        <div id="singleQuiz10Card"></div>
+        <div class="nav-bar">
+          <button class="btn btn-outline" id="btnPrevQuiz10" onclick="stepQuiz10(-1)">⬅️ Câu trước</button>
+          <span class="nav-counter" id="quiz10Counter">Câu 1 / 10</span>
+          <button class="btn btn-primary" id="btnNextQuiz10" onclick="stepQuiz10(1)">Câu tiếp theo ➡️</button>
+        </div>
+      </div>
+
+      <!-- CHẾ ĐỘ 4: TỰ LUẬN -->
+      <div id="essayArea" class="hidden">
+        <div id="essaySyncStatus" class="sync-status hidden" style="margin-bottom:14px;"></div>
+        <div class="q-map" id="essayMap"></div>
+        <div id="singleEssayCard"></div>
+        <div class="nav-bar">
+          <button class="btn btn-outline" id="btnPrevEssay" onclick="stepEssay(-1)">⬅️ Câu trước</button>
+          <span class="nav-counter" id="essayCounter">Câu 1 / 5</span>
+          <button class="btn btn-primary" id="btnNextEssay" onclick="stepEssay(1)">Câu tiếp theo ➡️</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Tài liệu ôn tập môn Tin học 8 (Kết nối tri thức với cuộc sống) • Trường THCS Long Cang</footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", initStudentRoster);
+    // Dán URL Google Apps Script Web App của thầy vào đây
+    const APPS_SCRIPT_URL = "";
+
+    const STUDENT_ROSTER = {"8A1": [{"name": "Nguyễn Thái An", "dob": "14/12/2013"}, {"name": "Đặng Võ Khánh Băng", "dob": "06/07/2013"}, {"name": "Phan Hoàng Thái Bảo", "dob": "17/12/2013"}, {"name": "Trương Thành Chí", "dob": "12/09/2013"}, {"name": "Lê Huỳnh Đức", "dob": "31/07/2013"}, {"name": "Nguyễn Ngọc Gia Hân", "dob": "27/10/2013"}, {"name": "Phạm Thị Thanh Hằng", "dob": "15/08/2013"}, {"name": "Nguyễn Hoàng Trọng Hiếu", "dob": "15/04/2013"}, {"name": "Huỳnh Đỗ Thanh Hưng", "dob": "08/03/2013"}, {"name": "Đặng Quốc Khang", "dob": "03/04/2013"}, {"name": "Trần Minh Khánh", "dob": "04/10/2013"}, {"name": "Lê Huỳnh Nguyên Khôi", "dob": "07/12/2013"}, {"name": "Nguyễn Lê Thị Ngọc Kiều", "dob": "08/03/2013"}, {"name": "Nguyễn Tấn Lộc", "dob": "11/12/2013"}, {"name": "Lê Trần Bảo Long", "dob": "26/11/2013"}, {"name": "Nguyễn Thị Ngọc Mai", "dob": "14/07/2013"}, {"name": "Phạm Quốc Nam", "dob": "30/12/2013"}, {"name": "Huỳnh Trương Ngọc Ngân", "dob": "20/05/2013"}, {"name": "Trần Hà Phương Nghi", "dob": "10/03/2013"}, {"name": "Nguyễn Trần Bảo Ngọc", "dob": "15/06/2013"}, {"name": "Nguyễn Xuân Nhàn", "dob": "13/06/2013"}, {"name": "Đặng Thành Nhân", "dob": "04/10/2013"}, {"name": "Đặng Hồng Yến Nhi", "dob": "01/08/2013"}, {"name": "Hà Ngọc Ý Phương", "dob": "27/11/2013"}, {"name": "Hà Ngọc Như Quỳnh", "dob": "19/01/2013"}, {"name": "Phan Mạnh Quỳnh", "dob": "20/10/2013"}, {"name": "Võ Minh Tài", "dob": "07/01/2013"}, {"name": "Phạm Minh Thắng", "dob": "02/05/2013"}, {"name": "Tống Duy Thành", "dob": "20/03/2013"}, {"name": "Lương Trí Thiện", "dob": "11/05/2013"}, {"name": "Đặng Thị Ngọc Thư", "dob": "21/09/2013"}, {"name": "Trần Anh Thư", "dob": "08/01/2013"}, {"name": "Nguyễn Duy Tiến", "dob": "12/11/2012"}, {"name": "Đặng Thị Bích Trâm", "dob": "06/06/2013"}, {"name": "Phạm Ngọc Trinh", "dob": "25/04/2013"}, {"name": "Trần Anh Tú", "dob": "26/06/2013"}, {"name": "Hà Minh Tuấn", "dob": "06/10/2013"}, {"name": "Trương Ngọc Tố Uyên", "dob": "29/05/2013"}, {"name": "Phạm Thế Vinh", "dob": "05/01/2013"}, {"name": "Trần Ngọc Thúy Vy", "dob": "25/09/2013"}, {"name": "Phạm Quốc Xoàn", "dob": "20/02/2013"}, {"name": "Nguyễn Hải Yến", "dob": "30/07/2013"}], "8A2": [{"name": "Kiều Thị Thúy An", "dob": "16/01/2013"}, {"name": "Nguyễn Thanh Ân", "dob": "29/11/2013"}, {"name": "Trần Lê Quỳnh Anh", "dob": "11/01/2013"}, {"name": "Trương Thị Kim Anh", "dob": "23/09/2013"}, {"name": "Bùi Gia Bảo", "dob": "28/03/2013"}, {"name": "Nguyễn Thành Công", "dob": "23/11/2013"}, {"name": "Phạm Tấn Đạt", "dob": "08/03/2013"}, {"name": "Trần Đặng Thảo Dư", "dob": "02/08/2013"}, {"name": "Nguyễn Gia Hân", "dob": "20/12/2013"}, {"name": "Dương Thị Thúy Hằng", "dob": "13/12/2013"}, {"name": "Trần Bá Hào", "dob": "11/12/2013"}, {"name": "Phạm Hoàng Hảo", "dob": "18/03/2013"}, {"name": "Phù Chí Huy", "dob": "09/08/2013"}, {"name": "Trần Nguyễn Ngọc Huyền", "dob": "19/03/2013"}, {"name": "Nguyễn Chí Kha", "dob": "25/07/2013"}, {"name": "Đoàn Duy Khánh", "dob": "03/11/2013"}, {"name": "Võ Đăng Khoa", "dob": "26/02/2013"}, {"name": "Nguyễn Trọng Khôi", "dob": "04/07/2013"}, {"name": "Nguyễn Quốc Lâm", "dob": "23/08/2013"}, {"name": "Nguyễn Tuyết Linh", "dob": "15/10/2013"}, {"name": "Phạm Du My", "dob": "21/07/2013"}, {"name": "Huỳnh Đông Nghi", "dob": "29/01/2013"}, {"name": "Đinh Hoàng Bảo Ngọc", "dob": "26/08/2012"}, {"name": "Võ Minh Ngọc", "dob": "14/10/2013"}, {"name": "Lê Hoàng Bảo Nhi", "dob": "15/08/2013"}, {"name": "Phạm Lê Tú Như", "dob": "29/07/2013"}, {"name": "Lê Hồng Phát", "dob": "15/12/2013"}, {"name": "Lai Thiên Phúc", "dob": "09/04/2013"}, {"name": "Nguyễn Trọng Phúc", "dob": "12/11/2013"}, {"name": "Giảng Minh Quang", "dob": "27/11/2013"}, {"name": "Đặng Ngọc Phương Quyên", "dob": "01/07/2013"}, {"name": "Trần Ngọc Sơn", "dob": "03/10/2013"}, {"name": "Phạm Hồ Duy Tân", "dob": "12/10/2013"}, {"name": "Phan Thị Anh Thư", "dob": "02/09/2013"}, {"name": "Nguyễn Khương Thuận", "dob": "28/07/2013"}, {"name": "Phạm Ngọc Diễm Thúy", "dob": "27/09/2013"}, {"name": "Nguyễn Lê Thủy Tiên", "dob": "08/04/2013"}, {"name": "Nguyễn Ngọc Bảo Trâm", "dob": "24/04/2013"}, {"name": "Phạm Thị Thùy Trang", "dob": "08/03/2013"}, {"name": "Võ Hồ Hạnh Vân", "dob": "09/01/2013"}, {"name": "Trương Thành Vinh", "dob": "15/09/2013"}, {"name": "Cao Ngọc Thuyên Vy", "dob": "05/02/2013"}], "8A3": [{"name": "Nguyễn Đặng Thúy An", "dob": "18/02/2013"}, {"name": "Nguyễn Hoài An", "dob": "07/12/2013"}, {"name": "Bùi Kim Ánh", "dob": "15/10/2013"}, {"name": "Bùi Gia Bảo", "dob": "20/11/2013"}, {"name": "Phạm Lương Gia Bảo", "dob": "23/01/2013"}, {"name": "Vũ Thành Công", "dob": "04/04/2012"}, {"name": "Trần Thành Đạt", "dob": "11/04/2013"}, {"name": "Ngô Thùy Dương", "dob": "28/12/2013"}, {"name": "Nguyễn Ngọc Gia Hân", "dob": "01/05/2013"}, {"name": "Nguyễn Thị Phượng Hằng", "dob": "04/08/2013"}, {"name": "Nguyễn Ngọc Quang Hiển", "dob": "20/06/2013"}, {"name": "Trần Minh Huy", "dob": "11/08/2013"}, {"name": "Võ Đỗ Duy Kha", "dob": "10/10/2013"}, {"name": "Trần Hoàng Gia Khánh", "dob": "08/01/2013"}, {"name": "Kiều Đăng Khôi", "dob": "10/12/2013"}, {"name": "Trần Anh Khôi", "dob": "13/06/2013"}, {"name": "Lê Huỳnh Ngọc Long", "dob": "28/04/2013"}, {"name": "Nguyễn Thị Kim Mai", "dob": "26/10/2013"}, {"name": "Nguyễn Hoàng Nam", "dob": "25/05/2013"}, {"name": "Nguyễn Hồng Nga", "dob": "05/08/2013"}, {"name": "Nguyễn Thị Thanh Nghi", "dob": "22/11/2011"}, {"name": "Nguyễn Vân Thảo Ngọc", "dob": "23/12/2013"}, {"name": "Hồ Thành Nguyên", "dob": "21/10/2013"}, {"name": "Nguyễn Yến Nhi", "dob": "12/12/2013"}, {"name": "Lê Văn Tấn Phát", "dob": "13/07/2013"}, {"name": "Trần Tấn Phát", "dob": "20/01/2013"}, {"name": "Nguyễn Minh Phúc", "dob": "03/01/2012"}, {"name": "Võ Mỹ Phúc", "dob": "25/08/2013"}, {"name": "Phạm Võ Đăng Quang", "dob": "29/03/2013"}, {"name": "Nguyễn Lợi Quý", "dob": "06/12/2013"}, {"name": "Võ Huỳnh Ngọc Quyên", "dob": "09/04/2013"}, {"name": "Dương Minh Thư", "dob": "16/03/2013"}, {"name": "Phạm Tiên", "dob": "17/12/2013"}, {"name": "Nguyễn Ngọc Quỳnh Trâm", "dob": "27/12/2013"}, {"name": "Phạm Nguyễn Huyền Trân", "dob": "04/11/2013"}, {"name": "Trương Ngọc Huyền Trân", "dob": "26/11/2013"}, {"name": "Lê Hoàng Trí", "dob": "15/01/2013"}, {"name": "Đổ Thị Ngọc Trinh", "dob": "23/10/2013"}, {"name": "Trương Hà Thảo Trúc", "dob": "13/10/2013"}, {"name": "Phạm Thế Vinh", "dob": "17/05/2013"}, {"name": "Châu Nguyễn Hồng Minh Vy", "dob": "07/10/2013"}, {"name": "Nguyễn Thị Minh Vy", "dob": "14/11/2013"}, {"name": "Đặng Thị Phương Yến", "dob": "11/06/2013"}], "8A4": [{"name": "Lâm Phước Cảnh", "dob": "03/11/2013"}, {"name": "La Thành Đại", "dob": "20/04/2013"}, {"name": "Nguyễn Huỳnh Linh Đan", "dob": "10/09/2013"}, {"name": "Huỳnh Ánh Duy", "dob": "23/02/2013"}, {"name": "Phạm Hoàng Duy", "dob": "23/01/2013"}, {"name": "Võ Thị Mỹ Duyên", "dob": "06/01/2013"}, {"name": "Trần Ngọc Giàu", "dob": "09/03/2013"}, {"name": "Nguyễn Hồ Quốc Huy", "dob": "02/09/2013"}, {"name": "Nguyễn Thị Thanh Huyền", "dob": "05/01/2013"}, {"name": "Lữ Tư Kha", "dob": "04/04/2013"}, {"name": "Nguyễn Tuấn Khanh", "dob": "18/10/2013"}, {"name": "Phạm Đăng Khoa", "dob": "16/06/2013"}, {"name": "Nguyễn Phúc Lâm", "dob": "07/08/2013"}, {"name": "Nguyễn Lê Ngọc Linh", "dob": "03/12/2013"}, {"name": "Võ Lê Phi Long", "dob": "10/10/2013"}, {"name": "Nguyễn Minh Luân", "dob": "03/07/2013"}, {"name": "Nguyễn Gia Minh", "dob": "02/09/2013"}, {"name": "Nguyễn Hồ Khánh My", "dob": "03/05/2013"}, {"name": "Nguyễn Thanh Nghĩa", "dob": "22/09/2013"}, {"name": "Nguyễn Kim Ngọc", "dob": "06/05/2013"}, {"name": "Phạm Ánh Ngọc", "dob": "06/01/2013"}, {"name": "Lê Thị Cẩm Nhung", "dob": "16/06/2013"}, {"name": "Nguyễn Minh Nhựt", "dob": "03/02/2013"}, {"name": "Phạm Thành Phong", "dob": "06/12/2013"}, {"name": "Nguyễn Tấn Phước", "dob": "01/11/2013"}, {"name": "Ngô Phương Quỳnh", "dob": "03/10/2013"}, {"name": "Phạm Trúc Quỳnh", "dob": "29/06/2013"}, {"name": "Phan Tấn Tài", "dob": "08/08/2013"}, {"name": "Nguyễn Bùi Duy Tân", "dob": "17/07/2013"}, {"name": "Nguyễn Thuận Thành", "dob": "17/10/2013"}, {"name": "Phạm Nguyễn Gia Thịnh", "dob": "07/02/2013"}, {"name": "Huỳnh Anh Thư", "dob": "23/12/2013"}, {"name": "Nguyễn Thị Minh Thư", "dob": "18/10/2013"}, {"name": "Nguyễn Thị Ngọc Thúy", "dob": "18/03/2013"}, {"name": "Phạm Nguyễn Minh Thy", "dob": "10/11/2013"}, {"name": "Đặng Ngọc Bảo Trâm", "dob": "22/04/2013"}, {"name": "Nguyễn Ngọc Trâm", "dob": "13/11/2012"}, {"name": "Nguyễn Thị Minh Trúc", "dob": "23/01/2013"}, {"name": "Bùi Ngọc Phương Vy", "dob": "04/11/2013"}, {"name": "Nguyễn Hồng Khánh Vy", "dob": "12/03/2013"}, {"name": "Nguyễn Ngọc Phương Vy", "dob": "13/02/2013"}, {"name": "Huỳnh Ngọc Như Ý", "dob": "13/04/2013"}], "8A5": [{"name": "Lê Thị Vân Anh", "dob": "16/02/2013"}, {"name": "Huỳnh Hồ Phước Bảo", "dob": "06/08/2013"}, {"name": "Trần Ngọc Lệ Chi", "dob": "16/08/2012"}, {"name": "Nguyễn Thành Đạt", "dob": "23/05/2013"}, {"name": "Lê Nguyễn Xuân Dũng", "dob": "26/11/2013"}, {"name": "Đặng Lê Long Giang", "dob": "30/01/2013"}, {"name": "Dương Gia Hân", "dob": "07/11/2013"}, {"name": "Lê Thị Trúc Hân", "dob": "26/11/2013"}, {"name": "Nguyễn Thị Ngọc Hân", "dob": "05/09/2013"}, {"name": "Trần Thị Mỹ Hằng", "dob": "22/09/2013"}, {"name": "Lê Thị Kim Hạnh", "dob": "09/01/2013"}, {"name": "Huỳnh Lê Gia Hưng", "dob": "05/11/2013"}, {"name": "Hồ Hoài Khang", "dob": "06/02/2013"}, {"name": "Võ Đăng Khôi", "dob": "03/03/2013"}, {"name": "Ngô Ngọc Phương Lam", "dob": "18/12/2013"}, {"name": "Nguyễn Lê Bảo Long", "dob": "17/08/2013"}, {"name": "Nguyễn Thị Yến Mai", "dob": "12/08/2013"}, {"name": "Trần Bảo Nam", "dob": "23/12/2013"}, {"name": "Ngô Thị Bảo Ngân", "dob": "28/08/2013"}, {"name": "Đặng Hoàng Thanh Ngọc", "dob": "01/08/2013"}, {"name": "Nguyễn Thành Thiện Ngữ", "dob": "20/06/2013"}, {"name": "Lê Nguyễn Trọng Nhân", "dob": "14/01/2013"}, {"name": "Phan Thị Tuyết Nhi", "dob": "21/08/2013"}, {"name": "Trần Hoàng Phúc", "dob": "12/03/2013"}, {"name": "Nguyễn Hoàng Nhã Phương", "dob": "21/11/2013"}, {"name": "Đinh Thanh Sang", "dob": "25/07/2013"}, {"name": "Lưu Chí Tâm", "dob": "15/05/2013"}, {"name": "Huỳnh Thị Hồng Thắm", "dob": "05/05/2013"}, {"name": "Nguyễn Anh Thiện", "dob": "11/05/2013"}, {"name": "Võ Hoài Minh Thư", "dob": "21/02/2013"}, {"name": "Huỳnh Thị Bích Trâm", "dob": "26/07/2013"}, {"name": "Trần Hà Trâm", "dob": "03/06/2013"}, {"name": "Đinh Thị Thanh Trúc", "dob": "01/10/2013"}, {"name": "Lê Thanh Tuấn", "dob": "19/02/2013"}, {"name": "Lê Nguyễn Tường Vân", "dob": "13/03/2013"}, {"name": "Trần Quốc Việt", "dob": "27/02/2012"}, {"name": "Phạm Văn Vũ", "dob": "25/01/2013"}, {"name": "Đặng Thảo Vy", "dob": "20/05/2013"}, {"name": "Nguyễn Kim Xuân", "dob": "22/11/2013"}, {"name": "Phạm Ngọc Như Ý", "dob": "27/03/2013"}, {"name": "Nguyễn Thị Ngọc Yến", "dob": "21/10/2013"}], "8A6": [{"name": "Liễu Nguyễn Ngọc Anh", "dob": "16/07/2013"}, {"name": "Nguyễn Gia Bảo", "dob": "13/10/2013"}, {"name": "Trương Gia Bảo", "dob": "04/09/2013"}, {"name": "Lê Nguyễn Thành Đạt", "dob": "19/01/2013"}, {"name": "Phạm Tấn Dũng", "dob": "04/04/2013"}, {"name": "Võ Thanh Hải", "dob": "10/01/2013"}, {"name": "Lại Gia Hân", "dob": "23/11/2013"}, {"name": "Trần Gia Hân", "dob": "13/11/2013"}, {"name": "Nguyễn Tuấn Hưng", "dob": "05/08/2013"}, {"name": "Nguyễn Trần Trọng Khang", "dob": "29/08/2013"}, {"name": "Đặng Đăng Khoa", "dob": "29/11/2013"}, {"name": "Huỳnh Nguyễn Đăng Khoa", "dob": "26/11/2013"}, {"name": "Nguyễn Ngọc Hương Lan", "dob": "01/05/2013"}, {"name": "Nguyễn Thành Lộc", "dob": "16/09/2013"}, {"name": "Nguyễn Phạm Thiên Long", "dob": "04/03/2013"}, {"name": "Huỳnh Minh Mẫn", "dob": "10/12/2013"}, {"name": "Lê Ngọc Khải Mi", "dob": "21/11/2013"}, {"name": "Đặng Hoàng Nghĩa", "dob": "30/04/2013"}, {"name": "Nguyễn Hoàng Minh Ngọc", "dob": "18/04/2013"}, {"name": "Nguyễn Trọng Nhân", "dob": "16/09/2013"}, {"name": "Trương Thị Tuyết Nhi", "dob": "24/01/2013"}, {"name": "Trần Hoàng Phúc", "dob": "10/11/2013"}, {"name": "Nguyễn Nhã Phương", "dob": "01/07/2013"}, {"name": "Nguyễn Thị Diễm Quỳnh", "dob": "15/07/2013"}, {"name": "Trần Minh Tâm", "dob": "02/09/2013"}, {"name": "Trương Bùi Hồng Thắm", "dob": "22/10/2013"}, {"name": "Nguyễn Hữu Thiện", "dob": "18/12/2013"}, {"name": "Dương Ngọc Kỳ Thư", "dob": "09/03/2013"}, {"name": "Lê Hoàng Minh Thư", "dob": "03/08/2013"}, {"name": "Đặng Hoài Thương", "dob": "17/02/2013"}, {"name": "Kiều Thị Bảo Trâm", "dob": "26/02/2013"}, {"name": "Danh Ngọc Thùy Trân", "dob": "18/11/2013"}, {"name": "Nguyễn Thanh Trúc", "dob": "20/02/2013"}, {"name": "Hà Thiên Trường", "dob": "16/06/2013"}, {"name": "Lưu Anh Tuấn", "dob": "31/07/2013"}, {"name": "Nguyễn Quang Vinh", "dob": "03/01/2013"}, {"name": "Cao Ngọc Vy", "dob": "23/08/2013"}, {"name": "Lê Ngọc Phương Vy", "dob": "30/10/2013"}, {"name": "Nguyễn Ngọc Thảo Vy", "dob": "27/06/2013"}, {"name": "Nguyễn Huỳnh Minh Ý", "dob": "02/04/2013"}, {"name": "Võ Ngọc Yến", "dob": "27/11/2013"}], "8A7": [{"name": "Phạm Quỳnh Anh", "dob": "21/01/2013"}, {"name": "Nguyễn Hoàng Bảo", "dob": "22/05/2013"}, {"name": "Võ Phương Bình", "dob": "12/08/2013"}, {"name": "Nguyễn Tiến Đạt", "dob": "10/05/2013"}, {"name": "Phạm Thị Phương Dung", "dob": "01/05/2013"}, {"name": "Hồ Nguyễn Anh Duy", "dob": "10/04/2013"}, {"name": "Lê Ngọc Gia Hân", "dob": "15/08/2013"}, {"name": "Lê Ngọc Hạnh", "dob": "29/12/2013"}, {"name": "Lương Thái Hào", "dob": "03/09/2013"}, {"name": "Phạm Gia Hưng", "dob": "15/06/2013"}, {"name": "Lê Phạm Anh Huy", "dob": "30/01/2013"}, {"name": "Nguyễn Ngọc Xuân Huyên", "dob": "02/12/2013"}, {"name": "Trần Dương Tuấn Khang", "dob": "27/04/2013"}, {"name": "Phạm Anh Khoa", "dob": "30/10/2013"}, {"name": "Đặng Thị Kim Liên", "dob": "07/11/2011"}, {"name": "Phạm Nguyễn Uy Long", "dob": "20/11/2013"}, {"name": "Lại Quang Minh", "dob": "16/12/2013"}, {"name": "Nguyễn Hoàng My", "dob": "27/07/2013"}, {"name": "Phan Vũ Kim Ngân", "dob": "06/03/2013"}, {"name": "Đỗ Đại Nghĩa", "dob": "17/10/2013"}, {"name": "Nguyễn Hồ Bảo Ngọc", "dob": "21/07/2013"}, {"name": "Lê Nguyễn Minh Nhật", "dob": "12/11/2013"}, {"name": "Đặng Thị Mỹ Nhung", "dob": "28/01/2013"}, {"name": "Nguyễn Ngọc Gia Phong", "dob": "07/06/2013"}, {"name": "Võ Nguyễn Hoàng Phúc", "dob": "22/09/2013"}, {"name": "Phạm Trần Mai Phương", "dob": "10/01/2013"}, {"name": "Nguyễn Thị Như Quỳnh", "dob": "04/07/2013"}, {"name": "Nguyễn Minh Sang", "dob": "12/01/2013"}, {"name": "Trần Thanh Tâm", "dob": "14/01/2013"}, {"name": "Nguyễn Chí Thanh", "dob": "23/08/2013"}, {"name": "Trần Hoàng Thiện", "dob": "27/04/2013"}, {"name": "Lê Nguyễn Anh Thư", "dob": "30/07/2013"}, {"name": "Phan Trương Thanh Thủy", "dob": "01/05/2013"}, {"name": "Nguyễn Minh Thy", "dob": "15/01/2013"}, {"name": "Lê Ngọc Bảo Trâm", "dob": "19/09/2013"}, {"name": "Nguyễn Huỳnh Bảo Trân", "dob": "14/01/2013"}, {"name": "Nguyễn Thanh Trúc", "dob": "21/11/2013"}, {"name": "Đặng Lê Phương Vy", "dob": "15/12/2013"}, {"name": "Nguyễn Ngọc Như Ý", "dob": "11/10/2013"}, {"name": "Thái Như Ý", "dob": "04/07/2012"}, {"name": "Võ Ngọc Bảo Yến", "dob": "03/07/2013"}]};
+
+    const QUESTIONS = [{"id": 1, "lesson": "Chủ đề 1. Lịch sử máy tính & Thông tin số", "q": "Máy tính cơ khí Pascaline được ra đời vào năm nào?", "opts": ["1492", "1642", "1833", "1945"], "ans": 1, "exp": "Máy tính cơ khí Pascaline do Blaise Pascal chế tạo ra đời vào năm 1642."}, {"id": 2, "lesson": "Chủ đề 1. Lịch sử máy tính & Thông tin số", "q": "Pascaline được Blaise Pascal chế tạo nhằm mục đích chủ yếu nào?", "opts": ["Hỗ trợ tính toán công việc thu thuế của cha ông", "Soạn thảo văn bản", "Chơi trò chơi điện tử", "Truyền thông tin từ xa"], "ans": 0, "exp": "Blaise Pascal chế tạo Pascaline để giúp cha ông tính toán trong công việc thu thuế."}, {"id": 3, "lesson": "Chủ đề 1. Lịch sử máy tính & Thông tin số", "q": "Máy tính điện tử thế hệ thứ tư gắn liền với sự phát triển của công nghệ nào?", "opts": ["Đèn điện tử chân không", "Bánh răng cơ khí", "Transistor", "Vi xử lí"], "ans": 3, "exp": "Thế hệ thứ tư (từ những năm 1970) gắn liền với mạch tích hợp cỡ lớn và bộ vi xử lí."}, {"id": 4, "lesson": "Chủ đề 1. Lịch sử máy tính & Thông tin số", "q": "Thông tin số hiện nay thường được lưu trữ với đặc điểm nào?", "opts": ["Dung lượng rất nhỏ.", "Chỉ lưu được một lượng thông tin hạn chế.", "Dung lượng khổng lồ.", "Không thể lưu trữ lâu dài."], "ans": 2, "exp": "Thông tin số có thể được lưu trữ với dung lượng khổng lồ trên các thiết bị nhớ và đám mây."}, {"id": 5, "lesson": "Chủ đề 1. Lịch sử máy tính & Thông tin số", "q": "Thông tin được đăng tải trên Internet có đặc điểm gì về độ tin cậy?", "opts": ["Luôn được kiểm chứng trước khi đăng.", "Có độ tin cậy khác nhau.", "Luôn chính xác tuyệt đối.", "Chỉ được đăng bởi cơ quan có thẩm quyền."], "ans": 1, "exp": "Trên Internet ai cũng có thể đăng tin nên thông tin có độ tin cậy rất khác nhau, cần biết kiểm chứng."}, {"id": 6, "lesson": "Chủ đề 1. Lịch sử máy tính & Thông tin số", "q": "Các công cụ xử lí thông tin số có đặc điểm gì?", "opts": ["Chỉ xử lí được văn bản.", "Không thể xử lí dữ liệu tự động.", "Chỉ xử lí được thông tin khi không có Internet.", "Giúp tìm kiếm, chuyển đổi, truyền và xử lí thông tin hiệu quả."], "ans": 3, "exp": "Công cụ xử lí thông tin số hỗ trợ tìm kiếm, chuyển đổi, truyền tải và xử lí thông tin nhanh chóng, hiệu quả."}, {"id": 7, "lesson": "Chủ đề 1. Lịch sử máy tính & Thông tin số", "q": "Nam muốn mua một chiếc máy tính để phục vụ học tập. Nam tìm hiểu thông tin về giá cả, cấu hình và các cửa hàng bán máy tính. Việc tìm kiếm thông tin giúp Nam điều gì?", "opts": ["Chọn máy tính đắt nhất để đảm bảo chất lượng.", "Không cần quan tâm đến nhu cầu sử dụng.", "Lựa chọn máy tính phù hợp với nhu cầu và khả năng tài chính.", "Không cần so sánh các sản phẩm khác."], "ans": 2, "exp": "Tìm hiểu và so sánh thông tin giúp đưa ra quyết định mua sắm phù hợp nhu cầu và tài chính."}, {"id": 8, "lesson": "Chủ đề 1. Lịch sử máy tính & Thông tin số", "q": "Khi tìm hiểu cách phòng tránh bệnh cúm, vì sao nên tìm thông tin từ các nguồn đáng tin cậy như cơ quan y tế?", "opts": ["Vì thông tin từ cơ quan y tế có cơ sở chuyên môn, giúp thực hiện biện pháp phòng bệnh phù hợp.", "Vì mọi thông tin trên Internet đều chính xác.", "Vì thông tin từ cơ quan y tế luôn ngắn hơn các nguồn khác.", "Vì chỉ cần đọc một thông tin là có thể phòng tránh mọi bệnh."], "ans": 0, "exp": "Cơ quan y tế cung cấp thông tin có cơ sở khoa học và chuyên môn đáng tin cậy."}, {"id": 9, "lesson": "Chủ đề 1. Lịch sử máy tính & Thông tin số", "q": "Một nhóm học sinh muốn tổ chức hoạt động trồng cây trong trường. Nhóm tìm hiểu loại cây phù hợp với khí hậu, đất đai và khu vực trồng. Việc tìm kiếm thông tin có ý nghĩa gì?", "opts": ["Giúp nhóm trồng bất kì loại cây nào mà không cần chăm sóc.", "Giúp lựa chọn cây phù hợp, tăng khả năng cây phát triển tốt.", "Giúp nhóm không cần chuẩn bị dụng cụ trồng cây.", "Giúp nhóm không cần phân công nhiệm vụ."], "ans": 1, "exp": "Hiểu rõ điều kiện đất đai, khí hậu giúp chọn đúng loại cây để cây sinh trưởng tốt."}, {"id": 10, "lesson": "Chủ đề 2. Đạo đức, pháp luật & Văn hóa số", "q": "Trong giờ học, Minh dùng điện thoại quay video giáo viên giảng bài khi chưa được phép và đăng lên mạng xã hội. Hành vi của Minh thể hiện điều gì?", "opts": ["Cách chia sẻ kiến thức hữu ích cho mọi người.", "Hành vi thiếu tôn trọng quyền riêng tư và có thể vi phạm quy định.", "Hành vi sử dụng công nghệ đúng mục đích.", "Cách lưu trữ thông tin cá nhân an toàn."], "ans": 1, "exp": "Quay phim, đăng hình ảnh người khác lên mạng khi chưa được phép là thiếu tôn trọng quyền riêng tư và có thể vi phạm quy định."}, {"id": 11, "lesson": "Chủ đề 2. Đạo đức, pháp luật & Văn hóa số", "q": "An tự ý chụp ảnh bạn cùng lớp trong một tình huống khó xử rồi đăng lên nhóm chat để mọi người trêu chọc. Vì sao hành vi của An là thiếu văn hóa?", "opts": ["Vì An sử dụng điện thoại trong giờ học.", "Vì An chia sẻ ảnh trong nhóm chat.", "Vì An sử dụng hình ảnh người khác khi chưa được phép, gây ảnh hưởng đến danh dự và sự riêng tư của bạn.", "Vì An chụp ảnh bằng điện thoại có camera."], "ans": 2, "exp": "Tự ý dùng hình ảnh bạn để trêu chọc xâm phạm sự riêng tư và làm tổn hại danh dự người khác."}, {"id": 12, "lesson": "Chủ đề 2. Đạo đức, pháp luật & Văn hóa số", "q": "Một người sử dụng mạng xã hội đăng bình luận xúc phạm, chế giễu ngoại hình của người khác. Vì sao đây là hành vi thiếu văn hóa trong môi trường số?", "opts": ["Vì bình luận làm cho bài đăng có nhiều lượt tương tác.", "Vì lời nói gây tổn thương người khác, thể hiện sự thiếu tôn trọng và có thể dẫn đến bắt nạt trên mạng.", "Vì người đó sử dụng mạng xã hội quá thường xuyên.", "Vì mọi bình luận trên mạng đều phải viết thật dài."], "ans": 1, "exp": "Bình luận xúc phạm gây tổn thương tinh thần và có thể trở thành hành vi bắt nạt trực tuyến."}, {"id": 13, "lesson": "Chủ đề 2. Đạo đức, pháp luật & Văn hóa số", "q": "Hoa ghi âm cuộc trò chuyện riêng tư của bạn mà không được đồng ý rồi gửi cho nhiều người. Hành vi này không phù hợp vì lí do nào?", "opts": ["Làm tăng dung lượng lưu trữ của điện thoại.", "Ghi âm khiến chất lượng âm thanh bị giảm.", "Xâm phạm sự riêng tư, làm mất lòng tin và có thể vi phạm quy định pháp luật.", "Làm cho cuộc trò chuyện không thể tiếp tục."], "ans": 2, "exp": "Ghi âm lén và phát tán cuộc trò chuyện riêng tư là xâm phạm quyền riêng tư và có thể vi phạm pháp luật."}, {"id": 14, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Địa chỉ tương đối trong bảng tính có đặc điểm nào sau đây?", "opts": ["Luôn giữ nguyên địa chỉ khi sao chép công thức.", "Có thể thay đổi hàng hoặc cột khi sao chép công thức sang vị trí khác.", "Luôn có dấu $ trước tên cột và số hàng.", "Chỉ sử dụng được trong một ô tính duy nhất."], "ans": 1, "exp": "Địa chỉ tương đối tự động thay đổi theo vị trí tương ứng khi sao chép công thức."}, {"id": 15, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Địa chỉ tuyệt đối của ô tính có đặc điểm nào sau đây?", "opts": ["Tự động thay đổi cả cột và hàng khi sao chép công thức.", "Chỉ giữ nguyên số hàng, còn tên cột thay đổi.", "Chỉ giữ nguyên tên cột, còn số hàng thay đổi.", "Giữ nguyên địa chỉ ô khi sao chép công thức sang vị trí khác."], "ans": 3, "exp": "Địa chỉ tuyệt đối có dấu $ trước cả tên cột và số hàng nên luôn giữ nguyên khi sao chép."}, {"id": 16, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Ô D2 có công thức =$B$2*C2. Khi sao chép công thức từ ô D2 xuống ô D3, công thức tại ô D3 là gì?", "opts": ["=B3*C3", "=$B$3*C3", "=$B$2*C3", "=$B$2*C2"], "ans": 2, "exp": "$B$2 là địa chỉ tuyệt đối nên giữ nguyên; C2 là địa chỉ tương đối nên đổi thành C3."}, {"id": 17, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Ô D2 có công thức =A2*$C$1. Khi sao chép công thức từ ô D2 xuống ô D3, điều gì xảy ra?", "opts": ["Cả A2 và $C$1 đều thay đổi thành A3 và $C$2.", "A2 thay đổi thành A3, còn $C$1 giữ nguyên.", "A2 giữ nguyên, còn $C$1 thay đổi thành $C$2.", "Cả A2 và $C$1 đều giữ nguyên."], "ans": 1, "exp": "A2 (tương đối) đổi thành A3; $C$1 (tuyệt đối) giữ nguyên."}, {"id": 18, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Ô D2 có công thức =B2*C2. Khi sao chép công thức từ ô D2 sang ô E2 (sang phải 1 cột), công thức tại ô E2 là gì?", "opts": ["=B2*C2", "=B3*C3", "=C2*C2", "=C2*D2"], "ans": 3, "exp": "Sao chép sang phải 1 cột thì B2 → C2 và C2 → D2."}, {"id": 19, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Trong bảng tính tính tiền sản phẩm, ô B1 chứa thuế suất cố định 10%. Khi lập công thức tính thuế cho nhiều sản phẩm và sao chép công thức xuống các hàng dưới, vì sao nên sử dụng địa chỉ tuyệt đối $B$1?", "opts": ["Để tự động thay đổi thuế suất theo từng hàng.", "Để xóa giá trị thuế suất khi sao chép công thức.", "Để giữ nguyên địa chỉ ô chứa thuế suất khi sao chép công thức, tránh tham chiếu sai ô.", "Để công thức không cần thực hiện phép nhân."], "ans": 2, "exp": "Dùng $B$1 giúp cố định tham chiếu tới ô thuế suất khi sao chép xuống các hàng khác."}, {"id": 20, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Trong công thức =A2*$B$3, địa chỉ nào là địa chỉ tuyệt đối?", "opts": ["A2", "$B$3", "B3", "A2*B3"], "ans": 1, "exp": "$B$3 có dấu $ trước cả cột B và hàng 3 nên là địa chỉ tuyệt đối."}, {"id": 21, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Cho các địa chỉ ô tính sau: A1, $B$2, C$3, $D4. Có bao nhiêu địa chỉ tuyệt đối?", "opts": ["1", "2", "3", "4"], "ans": 0, "exp": "Chỉ có 1 địa chỉ tuyệt đối là $B$2 (A1 là tương đối; C$3 và $D4 là địa chỉ hỗn hợp)."}, {"id": 22, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Trong các công thức sau, công thức nào sử dụng địa chỉ tương đối để tham chiếu đến ô C5?", "opts": ["=$C$5+10", "=C5+10", "=$C5+10", "=C$5+10"], "ans": 1, "exp": "C5 không có dấu $ nên là địa chỉ tương đối."}, {"id": 23, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Địa chỉ $A$10 có đặc điểm nào sau đây?", "opts": ["Cột A được cố định, hàng 10 thay đổi.", "Cột A thay đổi, hàng 10 được cố định.", "Cả cột A và hàng 10 đều được cố định.", "Cả cột A và hàng 10 đều có thể thay đổi."], "ans": 2, "exp": "Có dấu $ trước cả A và 10 nên cả cột A và hàng 10 đều được cố định."}, {"id": 24, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Trong công thức =B2+$C$4+D5, có những địa chỉ tương đối nào?", "opts": ["B2 và D5.", "$C$4 và B2.", "Chỉ có $C$4.", "Cả ba địa chỉ đều là địa chỉ tương đối."], "ans": 0, "exp": "B2 và D5 là địa chỉ tương đối; $C$4 là địa chỉ tuyệt đối."}, {"id": 25, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Phát biểu nào sau đây đúng khi phân biệt địa chỉ tương đối và địa chỉ tuyệt đối trong bảng tính?", "opts": ["Địa chỉ tương đối luôn có dấu $ trước tên cột và số hàng.", "Địa chỉ tuyệt đối không thay đổi khi sao chép công thức sang ô khác.", "Địa chỉ tương đối không thay đổi khi sao chép công thức sang ô khác.", "Địa chỉ tuyệt đối chỉ cố định tên cột, không cố định số hàng."], "ans": 1, "exp": "Địa chỉ tuyệt đối giữ nguyên khi sao chép công thức sang ô khác."}, {"id": 26, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Một bảng tính lưu trữ điểm kiểm tra của học sinh trong một lớp. Muốn biểu diễn sự thay đổi điểm trung bình của lớp qua các lần kiểm tra, em nên sử dụng chức năng nào?", "opts": ["Sắp xếp dữ liệu theo thứ tự tăng dần.", "Lọc dữ liệu theo điều kiện.", "Tạo biểu đồ để biểu diễn dữ liệu trực quan.", "Tìm kiếm và thay thế dữ liệu."], "ans": 2, "exp": "Biểu đồ giúp trực quan hóa sự thay đổi, xu hướng của dữ liệu theo thời gian."}, {"id": 27, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Trong phần mềm bảng tính, khi thực hiện lọc dữ liệu theo điều kiện, các hàng không thỏa mãn điều kiện sẽ như thế nào?", "opts": ["Bị xóa hoàn toàn khỏi bảng dữ liệu.", "Bị ẩn tạm thời, các hàng thỏa mãn điều kiện được hiển thị.", "Được tự động chuyển sang trang tính khác.", "Được sắp xếp xuống cuối bảng dữ liệu."], "ans": 1, "exp": "Chức năng lọc (Filter) chỉ ẩn tạm thời các hàng không thỏa mãn điều kiện."}, {"id": 28, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Cho bảng dữ liệu gồm các cột: Họ tên, Lớp, Điểm trung bình. Muốn sắp xếp danh sách học sinh theo điểm trung bình từ cao xuống thấp, em sử dụng lựa chọn nào?", "opts": ["Sort A to Z.", "Sort Z to A.", "Filter by Color.", "Remove Duplicates."], "ans": 1, "exp": "Sắp xếp từ cao xuống thấp (giảm dần) sử dụng Sort Z to A (hoặc Sort Largest to Smallest)."}, {"id": 29, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Trong một tệp văn bản Word có bảng thống kê số lượng sách của thư viện theo từng thể loại. Để đưa bảng này sang Excel và tiếp tục xử lí dữ liệu, em nên thực hiện theo trình tự nào?", "opts": ["Chọn bảng trong Word → Copy → Chuyển sang Excel → Chọn ô cần đặt dữ liệu → Paste.", "Chọn bảng trong Word → Delete → Mở Excel → Paste.", "Mở Excel → Chọn Insert → Chèn ảnh chụp bảng trong Word.", "Chọn bảng trong Word → Save As → Đổi đuôi tệp thành .xlsx."], "ans": 0, "exp": "Sao chép (Copy) bảng từ Word rồi dán (Paste) vào Excel để giữ nguyên dạng dữ liệu bảng có thể tính toán."}, {"id": 30, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Một trang trình chiếu PowerPoint có bảng số liệu thống kê số học sinh tham gia các câu lạc bộ. Khi sao chép bảng này sang Excel, học sinh muốn chỉnh sửa từng ô dữ liệu và tính tổng số học sinh. Cách làm nào phù hợp nhất?", "opts": ["Sao chép toàn bộ trang trình chiếu dưới dạng hình ảnh.", "Sao chép bảng dữ liệu bằng Copy và Paste sang Excel, sau đó kiểm tra cấu trúc hàng, cột.", "Chụp ảnh bảng rồi đặt ảnh vào Excel.", "Lưu trang trình chiếu dưới dạng PDF rồi chèn vào Excel."], "ans": 1, "exp": "Copy/Paste bảng sang Excel và kiểm tra lại hàng, cột để đảm bảo tính toán chính xác."}, {"id": 31, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Sau khi sao chép nội dung từ một bảng trong Word sang Excel, em thấy dữ liệu của hai cột bị dồn vào cùng một cột. Để có thể tiếp tục sử dụng các chức năng sắp xếp và lọc dữ liệu chính xác, em cần làm gì?", "opts": ["Giữ nguyên dữ liệu vì Excel vẫn tự động nhận biết các cột.", "Xóa các dòng dữ liệu bị dồn và chỉ giữ lại tiêu đề.", "Điều chỉnh, phân tách dữ liệu về đúng các cột tương ứng trước khi xử lí.", "Chuyển toàn bộ bảng dữ liệu thành biểu đồ."], "ans": 2, "exp": "Cần phân tách dữ liệu về đúng các cột tương ứng trước khi sắp xếp, lọc hoặc tính toán."}, {"id": 32, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Trong các công việc sau, công việc nào phù hợp nhất với việc sử dụng phần mềm bảng tính?", "opts": ["Thiết kế một đoạn phim hoạt hình.", "Quản lí thu, chi và tính tổng tiền của một gia đình.", "Soạn thảo một bài văn nghị luận.", "Thiết kế một áp phích quảng cáo."], "ans": 1, "exp": "Phần mềm bảng tính mạnh về lưu trữ bảng số liệu và tính toán thu, chi."}, {"id": 33, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Một cửa hàng muốn theo dõi số lượng hàng hóa nhập vào, bán ra và tồn kho mỗi ngày. Phần mềm bảng tính có thể hỗ trợ công việc này bằng cách nào?", "opts": ["Tạo và quản lí bảng dữ liệu, tính toán số lượng hàng tồn kho.", "Tự động vận chuyển hàng hóa đến khách hàng.", "Thay thế hoàn toàn nhân viên bán hàng.", "Thiết kế bao bì sản phẩm."], "ans": 0, "exp": "Bảng tính hỗ trợ quản lí bảng dữ liệu nhập - xuất và tự động tính toán hàng tồn kho."}, {"id": 34, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Trong học tập, phần mềm bảng tính có thể được sử dụng để thực hiện công việc nào sau đây?", "opts": ["Tạo hiệu ứng âm thanh cho bài học.", "Quản lí điểm học tập và tính điểm trung bình các môn.", "Quay video bài giảng.", "Chỉnh sửa hình ảnh chân dung."], "ans": 1, "exp": "Quản lí điểm số và tính điểm trung bình là ứng dụng rất phổ biến của bảng tính."}, {"id": 35, "lesson": "Chủ đề 3. Bảng tính điện tử (Excel)", "q": "Một trường học muốn thống kê số lượng học sinh tham gia các câu lạc bộ và tính tỉ lệ học sinh tham gia từng câu lạc bộ. Phần mềm bảng tính phù hợp vì có thể:", "opts": ["Tạo mô hình 3D cho các câu lạc bộ.", "Gửi thư tự động đến từng học sinh.", "Lưu trữ dữ liệu, thực hiện tính toán và biểu diễn kết quả thống kê.", "Thay thế việc tổ chức các câu lạc bộ."], "ans": 2, "exp": "Bảng tính cho phép lưu trữ dữ liệu, tính toán tỉ lệ và vẽ biểu đồ thống kê."}, {"id": 36, "lesson": "Chủ đề 4. Soạn thảo văn bản (Word)", "q": "Trong phần mềm soạn thảo văn bản, muốn chèn hình ảnh từ một tệp có sẵn vào văn bản, em sử dụng chức năng nào?", "opts": ["Insert Picture", "Page Number", "Find", "Replace"], "ans": 0, "exp": "Insert Picture dùng để chèn hình ảnh từ tệp trên máy tính vào văn bản."}, {"id": 37, "lesson": "Chủ đề 4. Soạn thảo văn bản (Word)", "q": "Để xóa một hình ảnh đã chèn vào văn bản, thao tác nào sau đây là đúng?", "opts": ["Nháy chuột vào hình ảnh rồi nhấn phím Delete.", "Nháy chuột vào hình ảnh rồi nhấn phím Enter.", "Nháy chuột vào hình ảnh rồi nhấn phím Tab.", "Nháy chuột vào hình ảnh rồi nhấn phím Shift."], "ans": 0, "exp": "Chọn hình ảnh rồi nhấn phím Delete để xóa."}, {"id": 38, "lesson": "Chủ đề 4. Soạn thảo văn bản (Word)", "q": "Trong phần mềm soạn thảo văn bản, chức năng chèn hình ảnh thường nằm trong thẻ nào?", "opts": ["Home", "Insert", "Review", "View"], "ans": 1, "exp": "Thẻ Insert chứa các lệnh chèn đối tượng như hình ảnh, hình khối, bảng, số trang."}, {"id": 39, "lesson": "Chủ đề 4. Soạn thảo văn bản (Word)", "q": "Khi một hình ảnh được chèn vào văn bản và đang ở trạng thái được chọn, dấu hiệu nào thường xuất hiện để người dùng điều chỉnh kích thước hình ảnh?", "opts": ["Các nút điều khiển xung quanh hình ảnh.", "Các dòng kẻ ngang trong văn bản.", "Các dấu chấm cuối đoạn văn.", "Các ô tính xuất hiện bên cạnh hình ảnh."], "ans": 0, "exp": "Khi chọn hình ảnh sẽ xuất hiện các nút tròn/vuông điều khiển ở các góc và cạnh để thay đổi kích thước."}, {"id": 40, "lesson": "Chủ đề 4. Soạn thảo văn bản (Word)", "q": "Khi thiết kế sơ đồ quy trình xử lí rác trong Word, một học sinh muốn sử dụng hình chữ nhật để biểu diễn các bước, hình thoi để biểu diễn lựa chọn và mũi tên để nối các bước. Cách thực hiện nào phù hợp nhất?", "opts": ["Chèn bảng, nhập các kí hiệu vào từng ô rồi căn chỉnh để tạo sơ đồ.", "Sử dụng Shapes để vẽ các hình, dùng chức năng nối hình và điều chỉnh vị trí để tạo sơ đồ.", "Sử dụng Bullets để tạo các hình khối và mũi tên.", "Sử dụng WordArt để tạo toàn bộ sơ đồ quy trình."], "ans": 1, "exp": "Shapes cung cấp sẵn các hình chữ nhật, hình thoi, mũi tên để vẽ sơ đồ quy trình."}, {"id": 41, "lesson": "Chủ đề 4. Soạn thảo văn bản (Word)", "q": "Một văn bản hướng dẫn gồm nhiều bước thực hiện theo trình tự. Khi người soạn thảo thêm một bước vào giữa danh sách, sử dụng chức năng Numbering có ưu điểm gì so với tự nhập số thứ tự?", "opts": ["Các bước được tự động đánh số lại theo thứ tự sau khi thêm hoặc xóa mục.", "Các bước được tự động chuyển thành hình ảnh minh họa.", "Nội dung các bước được tự động sắp xếp theo bảng chữ cái.", "Các bước được tự động chuyển sang trang mới."], "ans": 0, "exp": "Numbering tự động cập nhật lại thứ tự số khi thêm, xóa hoặc di chuyển mục."}, {"id": 42, "lesson": "Chủ đề 4. Soạn thảo văn bản (Word)", "q": "Một báo cáo có 15 trang. Người soạn thảo muốn tên báo cáo xuất hiện ở đầu tất cả các trang, số trang tự động cập nhật khi thêm hoặc xóa trang. Phương án nào phù hợp nhất?", "opts": ["Nhập tên báo cáo ở đầu từng trang, gõ số trang bằng bàn phím.", "Chèn tên báo cáo vào nội dung trang đầu, sao chép sang các trang còn lại.", "Đặt tên báo cáo trong Header và chèn số trang bằng chức năng Page Number.", "Đặt tên báo cáo trong Footer và sử dụng Bullets để đánh số trang."], "ans": 2, "exp": "Header dùng cho tiêu đề đầu trang lặp lại trên mọi trang, còn Page Number tự động đánh và cập nhật số trang."}];
+    const ESSAYS = [{"id": 1, "title": "Câu 1: Sắp xếp, lọc dữ liệu và chọn biểu đồ (Quyên góp sách lớp 8A)", "prompt": "Lớp 8A tổ chức phong trào quyên góp sách cho thư viện. Số lượng sách của các tổ được thống kê như sau:\n• Tổ 1: 35 | Tổ 2: 50 | Tổ 3: 28 | Tổ 4: 45 | Tổ 5: 60\n\na) Em hãy viết thứ tự các tổ sau khi sắp xếp số lượng sách theo thứ tự giảm dần.\nb) Nếu lọc dữ liệu với điều kiện số sách từ 40 quyển trở lên, những tổ nào được hiển thị?\nc) Nên sử dụng loại biểu đồ nào để so sánh số lượng sách giữa các tổ?", "guide": "<ul><li><strong>a) Thứ tự giảm dần:</strong> Tổ 5 (60) → Tổ 2 (50) → Tổ 4 (45) → Tổ 1 (35) → Tổ 3 (28).</li><li><strong>b) Lọc điều kiện ≥ 40 quyển:</strong> Tổ 2, Tổ 4, Tổ 5.</li><li><strong>c) Biểu đồ phù hợp:</strong> Biểu đồ cột.</li></ul>"}, {"id": 2, "title": "Câu 2: Chọn biểu đồ và đề xuất giải pháp (Thu gom chai nhựa)", "prompt": "Bảng thống kê số chai nhựa thu gom được của các lớp:\n• 8A: 120 chai | 8B: 85 chai | 8C: 150 chai | 8D: 95 chai\n\nEm hãy chọn biểu đồ phù hợp để so sánh kết quả thu gom chai nhựa giữa các lớp và đề xuất một giải pháp giúp nâng cao kết quả thu gom trong lần tiếp theo.", "guide": "<ul><li><strong>Biểu đồ phù hợp:</strong> Biểu đồ cột là phù hợp nhất để so sánh số lượng giữa các lớp.</li><li><strong>Giải pháp đề xuất hợp lí:</strong> Ví dụ tuyên truyền ý nghĩa bảo vệ môi trường, tổ chức thi đua khen thưởng giữa các lớp, hoặc bố trí thêm điểm thu gom chai nhựa thuận tiện.</li></ul>"}, {"id": 3, "title": "Câu 3: Tạo danh sách liệt kê, thêm số trang và chân trang (Word)", "prompt": "Một lớp học cần soạn thảo văn bản giới thiệu các hoạt động trong ngày hội đọc sách gồm:\n- Trưng bày sách.\n- Thi kể chuyện theo sách.\n- Giới thiệu sách hay.\n- Quyên góp sách.\n\nEm hãy trình bày cách sử dụng phần mềm soạn thảo văn bản để tạo danh sách trên bằng kiểu liệt kê phù hợp. Sau đó, nêu cách thêm số trang và thông tin tên trường vào chân trang văn bản.", "guide": "<ul><li><strong>Tạo danh sách dạng liệt kê (Bullets):</strong><br>B1: Đặt con trỏ tại vị trí cần tạo danh sách, chọn lệnh <em>Bullets</em> trên thanh công cụ.<br>B2: Nhập lần lượt 4 hoạt động, mỗi hoạt động trên một dòng. Nhấn Enter để tạo dòng tiếp theo; nhấn Enter hai lần để kết thúc danh sách.</li><li><strong>Thêm số trang:</strong> Chọn thẻ <em>Insert → Page Number</em>, chọn vị trí và kiểu hiển thị số trang phù hợp.</li><li><strong>Thêm tên trường vào chân trang:</strong> Chọn <em>Insert → Footer</em>, chọn mẫu chân trang hoặc nhập tên trường vào vùng chân trang, sau đó đóng chế độ chỉnh sửa chân trang.</li></ul>"}, {"id": 4, "title": "Câu 4: Điều chỉnh, xóa hình ảnh và tạo hình vẽ (Word)", "prompt": "Em được giao soạn thảo một văn bản tuyên truyền bảo vệ môi trường, trong đó có một hình ảnh minh họa và một hình vẽ thể hiện biểu tượng tái chế. Sau khi chèn hình ảnh, em nhận thấy hình quá lớn, không cân đối với nội dung văn bản.\n\nEm hãy nêu các thao tác cần thực hiện để:\na) Điều chỉnh kích thước hình ảnh cho phù hợp mà không làm biến dạng hình.\nb) Xóa hình ảnh nếu chèn nhầm và tạo hình vẽ biểu tượng tái chế trong văn bản.", "guide": "<ul><li><strong>a) Điều chỉnh kích thước:</strong> Chọn hình ảnh, kéo nút điều khiển ở góc hình để thu nhỏ hoặc phóng to, giữ nguyên tỉ lệ để không làm biến dạng hình.</li><li><strong>b) Xóa hình ảnh:</strong> Chọn hình ảnh và nhấn phím <em>Delete</em>.<br><strong>Tạo hình vẽ:</strong> Chọn <em>Insert → Shapes</em>, chọn hình phù hợp, kéo thả chuột để vẽ và điều chỉnh hình thành biểu tượng tái chế.</li></ul>"}, {"id": 5, "title": "Câu 5: Sao chép bảng từ PowerPoint sang Excel, sắp xếp và lọc", "prompt": "Một giáo viên có bảng kết quả học tập của học sinh được lưu trong một trang trình chiếu PowerPoint như sau:\n• Nguyễn An: 9 | Trần Bình: 7 | Lê Chi: 8 | Phạm Dũng: 6 | Hoàng Hà: 10\n\na) Em hãy trình bày cách sao chép bảng dữ liệu từ PowerPoint sang Excel.\nb) Viết thứ tự tên học sinh sau khi sắp xếp điểm Tin học theo thứ tự giảm dần.\nc) Nếu lọc học sinh có điểm Tin học từ 8 trở lên, những học sinh nào được hiển thị?", "guide": "<ul><li><strong>a) Sao chép bảng từ PowerPoint sang Excel:</strong> Chọn bảng dữ liệu từ trang chiếu → chọn <em>Copy</em> ở thẻ Home → mở phần mềm Excel → chọn ô đặt dữ liệu → chọn <em>Paste</em> ở thẻ Home.</li><li><strong>b) Sắp xếp điểm giảm dần:</strong> Hoàng Hà (10) → Nguyễn An (9) → Lê Chi (8) → Trần Bình (7) → Phạm Dũng (6).</li><li><strong>c) Lọc điểm ≥ 8:</strong> Hoàng Hà (10), Nguyễn An (9), Lê Chi (8).</li></ul>"}];
+
+    let currentStudent = null;
+    let soundEnabled = true;
+    let practiceList = [...QUESTIONS];
+    let practiceIdx = 0;
+    let practiceAnswers = {};
+
+    let examItems = [];
+    let examIdx = 0;
+    let examAnswers = {};
+    let examSubmitted = false;
+
+    let quiz10Items = [];
+    let quiz10Idx = 0;
+    let quiz10Answers = {};
+    let quiz10Submitted = false;
+
+    let essayIdx = 0;
+    let essayDrafts = {};
+
+    const letters = ["A", "B", "C", "D"];
+
+    function playTone(ok) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = ok ? 660 : 220;
+        gain.gain.setValueAtTime(0.1, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.start(); osc.stop(ctx.currentTime + 0.25);
+      } catch(e) {}
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      document.getElementById("btnTheme").textContent = next === "dark" ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
+    }
+    function toggleReadingMode() {
+      document.body.classList.toggle("reading-mode");
+      document.getElementById("btnReading").classList.toggle("active");
+    }
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("btnSound").textContent = soundEnabled ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+    }
+
+    function initStudentRoster() {
+      const clsSel = document.getElementById("classSelect");
+      clsSel.innerHTML = '<option value="">-- Chọn lớp --</option>';
+      Object.keys(STUDENT_ROSTER).forEach(cls => {
+        const opt = document.createElement("option");
+        opt.value = cls;
+        opt.textContent = `${cls} (${STUDENT_ROSTER[cls].length} HS)`;
+        clsSel.appendChild(opt);
+      });
+    }
+    function onClassChange() {
+      const cls = document.getElementById("classSelect").value;
+      const stuSel = document.getElementById("studentSelect");
+      stuSel.innerHTML = "";
+      if (!cls || !STUDENT_ROSTER[cls]) {
+        stuSel.disabled = true;
+        stuSel.innerHTML = '<option value="">-- Chọn lớp trước --</option>';
+        checkLoginReady();
+        return;
+      }
+      stuSel.disabled = false;
+      stuSel.innerHTML = '<option value="">-- Chọn họ và tên --</option>';
+      STUDENT_ROSTER[cls].forEach((s, idx) => {
+        const opt = document.createElement("option");
+        opt.value = s.name;
+        opt.textContent = `${idx + 1}. ${s.name}${s.dob ? " (" + s.dob + ")" : ""}`;
+        stuSel.appendChild(opt);
+      });
+      checkLoginReady();
+    }
+    function checkLoginReady() {
+      const c = document.getElementById("classSelect").value.trim();
+      const n = document.getElementById("studentSelect").value.trim();
+      document.getElementById("startBtn").disabled = !(c && n);
+    }
+    function startApp() {
+      const cls = document.getElementById("classSelect").value.trim().toUpperCase();
+      const name = document.getElementById("studentSelect").value.trim();
+      currentStudent = { cls, name };
+      document.getElementById("studentDisplay").textContent = `👤 ${name} (${cls})`;
+      document.getElementById("userHeaderInfo").classList.remove("hidden");
+      document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("appSection").classList.remove("hidden");
+      initLessonFilter();
+      renderPractice();
+      updateExamPointPreview();
+      startRandom10Quiz();
+      renderEssay();
+    }
+    function logoutStudent() {
+      document.getElementById("appSection").classList.add("hidden");
+      document.getElementById("userHeaderInfo").classList.add("hidden");
+      document.getElementById("loginSection").classList.remove("hidden");
+    }
+
+    function switchMode(mode) {
+      ["practice","exam","quiz10","essay"].forEach(m => {
+        document.getElementById(m+"Area").classList.toggle("hidden", m !== mode);
+        document.getElementById("tab"+m.charAt(0).toUpperCase()+m.slice(1)).classList.toggle("active", m === mode);
+      });
+    }
+
+    function initLessonFilter() {
+      const sel = document.getElementById("lessonFilter");
+      sel.innerHTML = `<option value="all">Tất cả ${QUESTIONS.length} câu</option>`;
+      const lessons = [...new Set(QUESTIONS.map(q => q.lesson))];
+      lessons.forEach(l => {
+        const opt = document.createElement("option");
+        opt.value = l; opt.textContent = l;
+        sel.appendChild(opt);
+      });
+    }
+    function onLessonFilterChange() {
+      const val = document.getElementById("lessonFilter").value;
+      practiceList = val === "all" ? [...QUESTIONS] : QUESTIONS.filter(q => q.lesson === val);
+      practiceIdx = 0;
+      renderPractice();
+    }
+    function renderPractice() {
+      const map = document.getElementById("practiceMap");
+      map.innerHTML = "";
+      let done = 0, correct = 0;
+      practiceList.forEach((q, i) => {
+        const btn = document.createElement("button");
+        btn.className = "q-dot" + (i === practiceIdx ? " current" : "");
+        const a = practiceAnswers[q.id];
+        if (a !== undefined) {
+          done++;
+          if (a === q.ans) { correct++; btn.classList.add("correct"); }
+          else btn.classList.add("wrong");
+        }
+        btn.textContent = i + 1;
+        btn.onclick = () => { practiceIdx = i; renderPractice(); };
+        map.appendChild(btn);
+      });
+      document.getElementById("statDone").textContent = `Đã làm: ${done}/${practiceList.length}`;
+      document.getElementById("statCorrect").textContent = `Đúng: ${correct}`;
+      document.getElementById("progressBar").style.width = `${(done / practiceList.length) * 100}%`;
+      document.getElementById("practiceCounter").textContent = `Câu ${practiceIdx + 1} / ${practiceList.length}`;
+      document.getElementById("btnPrevPractice").disabled = practiceIdx === 0;
+      document.getElementById("btnNextPractice").disabled = practiceIdx === practiceList.length - 1;
+
+      const q = practiceList[practiceIdx];
+      const chosen = practiceAnswers[q.id];
+      let html = `<div class="q-card">
+        <div class="q-meta"><span class="q-num">Câu ${q.id}</span><span class="q-badge">${q.lesson}</span></div>
+        <div class="q-text">${q.q}</div>
+        <div class="options-list">`;
+      q.opts.forEach((o, idx) => {
+        let cls = "opt-btn";
+        let icon = "";
+        if (chosen !== undefined) {
+          if (idx === q.ans) { cls += " correct"; icon = "✅"; }
+          else if (idx === chosen) { cls += " wrong"; icon = "❌"; }
+        }
+        html += `<button class="${cls}" onclick="answerPractice(${q.id}, ${idx})" ${chosen !== undefined ? "disabled" : ""}>
+          <div class="opt-left"><span class="opt-letter">${letters[idx]}</span><span>${o}</span></div>
+          <span>${icon}</span>
+        </button>`;
+      });
+      html += `</div>`;
+      if (chosen !== undefined) {
+        const ok = chosen === q.ans;
+        html += `<div class="feedback-banner ${ok ? 'ok' : 'bad'}">${ok ? '✅ Chính xác!' : '❌ Chưa đúng! Đáp án đúng là ' + letters[q.ans]}</div>`;
+        if (q.exp) html += `<div class="explanation"><strong>Giải thích:</strong> ${q.exp}</div>`;
+      }
+      html += `</div>`;
+      document.getElementById("singlePracticeCard").innerHTML = html;
+    }
+    function answerPractice(qid, idx) {
+      practiceAnswers[qid] = idx;
+      const q = QUESTIONS.find(x => x.id === qid);
+      playTone(idx === q.ans);
+      renderPractice();
+    }
+    function stepPractice(d) {
+      practiceIdx = Math.max(0, Math.min(practiceList.length - 1, practiceIdx + d));
+      renderPractice();
+    }
+    function resetPractice() {
+      practiceAnswers = {}; practiceIdx = 0; renderPractice();
+    }
+
+    function sendToAppsScript(payload, statusElId) {
+      const el = document.getElementById(statusElId);
+      el.classList.remove("hidden", "success", "warning");
+      if (!APPS_SCRIPT_URL) {
+        el.textContent = "ℹ️ Chưa gắn URL Apps Script (APPS_SCRIPT_URL). Kết quả đã được lưu tạm trên trình duyệt.";
+        el.classList.add("warning");
+        return;
+      }
+      el.textContent = "⏳ Đang gửi kết quả lên Google Sheets...";
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        el.textContent = "✅ Đã gửi kết quả thành công!";
+        el.classList.add("success");
+      }).catch(() => {
+        el.textContent = "⚠️ Không thể kết nối Apps Script. Vui lòng kiểm tra mạng.";
+        el.classList.add("warning");
+      });
+    }
+
+    function savePracticeToSheet() {
+      const done = Object.keys(practiceAnswers).length;
+      const correct = Object.entries(practiceAnswers).filter(([id, ans]) => QUESTIONS.find(q => q.id == id)?.ans === ans).length;
+      sendToAppsScript({
+        mode: "practice", student: currentStudent, done, total: QUESTIONS.length, correct, time: new Date().toISOString()
+      }, "practiceSyncStatus");
+    }
+
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+    function applyPreset(m, e) {
+      document.getElementById("numMcqInput").value = m;
+      document.getElementById("numEssayInput").value = e;
+      updateExamPointPreview();
+    }
+    function updateExamPointPreview() {
+      const m = Math.max(1, Math.min(QUESTIONS.length, parseInt(document.getElementById("numMcqInput").value)||1));
+      const e = Math.max(0, Math.min(ESSAYS.length, parseInt(document.getElementById("numEssayInput").value)||0));
+      const mcqPt = m * 0.25;
+      const esPt = e > 0 ? Math.max(0, 10 - mcqPt) : 0;
+      document.getElementById("examPointPreview").innerHTML = `Cấu trúc: <strong>${m} câu TN</strong> (${mcqPt.toFixed(2)}đ) + <strong>${e} câu TL</strong> (${esPt.toFixed(2)}đ) = <strong>${(mcqPt+esPt).toFixed(2)} điểm</strong>`;
+    }
+    function startCustomExam() {
+      const m = Math.max(1, Math.min(QUESTIONS.length, parseInt(document.getElementById("numMcqInput").value)||1));
+      const e = Math.max(0, Math.min(ESSAYS.length, parseInt(document.getElementById("numEssayInput").value)||0));
+      examItems = [
+        ...shuffle(QUESTIONS).slice(0, m).map(q => ({ type: "mcq", data: q })),
+        ...shuffle(ESSAYS).slice(0, e).map(es => ({ type: "essay", data: es }))
+      ];
+      examIdx = 0; examAnswers = {}; examSubmitted = false;
+      document.getElementById("examSetupBox").classList.add("hidden");
+      document.getElementById("examRunBox").classList.remove("hidden");
+      document.getElementById("examResultBox").classList.add("hidden");
+      document.getElementById("btnSubmitTop").classList.remove("hidden");
+      renderExam();
+    }
+    function backToExamSetup() {
+      document.getElementById("examRunBox").classList.add("hidden");
+      document.getElementById("examSetupBox").classList.remove("hidden");
+    }
+    function renderExam() {
+      const map = document.getElementById("examMap");
+      map.innerHTML = "";
+      let answered = 0;
+      examItems.forEach((it, i) => {
+        const btn = document.createElement("button");
+        btn.className = "q-dot" + (i === examIdx ? " current" : "");
+        const a = examAnswers[i];
+        if (a !== undefined && a !== "") {
+          answered++;
+          if (examSubmitted && it.type === "mcq") btn.classList.add(a === it.data.ans ? "correct" : "wrong");
+          else btn.classList.add("done");
+        }
+        btn.textContent = i + 1;
+        btn.onclick = () => { examIdx = i; renderExam(); };
+        map.appendChild(btn);
+      });
+      document.getElementById("examProgressPill").textContent = `Tiến độ: ${answered}/${examItems.length}`;
+      document.getElementById("examCounter").textContent = `Câu ${examIdx + 1} / ${examItems.length}`;
+      document.getElementById("btnPrevExam").disabled = examIdx === 0;
+      document.getElementById("btnNextExam").disabled = examIdx === examItems.length - 1;
+
+      const it = examItems[examIdx];
+      let html = `<div class="q-card">`;
+      if (it.type === "mcq") {
+        const q = it.data, chosen = examAnswers[examIdx];
+        html += `<div class="q-meta"><span class="q-num">Câu ${examIdx+1} (Trắc nghiệm)</span><span class="q-badge">${q.lesson}</span></div>
+          <div class="q-text">${q.q}</div><div class="options-list">`;
+        q.opts.forEach((o, idx) => {
+          let cls = "opt-btn";
+          if (!examSubmitted && chosen === idx) cls += " selected";
+          if (examSubmitted) {
+            if (idx === q.ans) cls += " correct";
+            else if (idx === chosen) cls += " wrong";
+          }
+          html += `<button class="${cls}" onclick="examAnswers[${examIdx}]=${idx};renderExam();" ${examSubmitted?"disabled":""}>
+            <div class="opt-left"><span class="opt-letter">${letters[idx]}</span><span>${o}</span></div></button>`;
+        });
+        html += `</div>`;
+      } else {
+        const es = it.data, val = examAnswers[examIdx] || "";
+        html += `<div class="q-meta"><span class="q-num">Câu ${examIdx+1} (Tự luận)</span><span class="q-badge">Tự luận</span></div>
+          <div class="essay-title">${es.title}</div>
+          <div class="essay-prompt">${es.prompt}</div>
+          <textarea rows="5" placeholder="Nhập câu trả lời của em..." oninput="examAnswers[${examIdx}]=this.value;" ${examSubmitted?"disabled":""}>${val}</textarea>`;
+        if (examSubmitted) html += `<div class="essay-guide show"><strong>Gợi ý đáp án:</strong>${es.guide}</div>`;
+      }
+      html += `</div>`;
+      document.getElementById("singleExamCard").innerHTML = html;
+    }
+    function stepExam(d) { examIdx = Math.max(0, Math.min(examItems.length-1, examIdx+d)); renderExam(); }
+    function submitCustomExam() {
+      examSubmitted = true;
+      document.getElementById("btnSubmitTop").classList.add("hidden");
+      let mcqCorrect = 0, mcqTotal = 0;
+      examItems.forEach((it, i) => {
+        if (it.type === "mcq") { mcqTotal++; if (examAnswers[i] === it.data.ans) mcqCorrect++; }
+      });
+      const score = mcqCorrect * 0.25;
+      document.getElementById("resultScore").textContent = `${score.toFixed(2)} / ${(mcqTotal*0.25).toFixed(2)} điểm TN`;
+      document.getElementById("resultDetail").textContent = `Đúng ${mcqCorrect}/${mcqTotal} câu trắc nghiệm. Phần tự luận xem gợi ý đáp án để tự chấm.`;
+      document.getElementById("examResultBox").classList.remove("hidden");
+      renderExam();
+      sendToAppsScript({ mode: "exam", student: currentStudent, mcqCorrect, mcqTotal, score, time: new Date().toISOString() }, "examSyncStatus");
+    }
+
+    function startRandom10Quiz() {
+      quiz10Items = shuffle(QUESTIONS).slice(0, 10);
+      quiz10Idx = 0; quiz10Answers = {}; quiz10Submitted = false;
+      document.getElementById("quiz10ResultBox").classList.add("hidden");
+      document.getElementById("btnSubmitQuiz10Top").classList.remove("hidden");
+      renderQuiz10();
+    }
+    function renderQuiz10() {
+      const map = document.getElementById("quiz10Map");
+      map.innerHTML = "";
+      let answered = 0;
+      quiz10Items.forEach((q, i) => {
+        const btn = document.createElement("button");
+        btn.className = "q-dot" + (i === quiz10Idx ? " current" : "");
+        const a = quiz10Answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (quiz10Submitted) btn.classList.add(a === q.ans ? "correct" : "wrong");
+          else btn.classList.add("done");
+        }
+        btn.textContent = i + 1;
+        btn.onclick = () => { quiz10Idx = i; renderQuiz10(); };
+        map.appendChild(btn);
+      });
+      document.getElementById("quiz10ProgressPill").textContent = `Đã chọn: ${answered}/10`;
+      document.getElementById("quiz10Counter").textContent = `Câu ${quiz10Idx + 1} / 10`;
+      document.getElementById("btnPrevQuiz10").disabled = quiz10Idx === 0;
+      document.getElementById("btnNextQuiz10").disabled = quiz10Idx === 9;
+      const q = quiz10Items[quiz10Idx], chosen = quiz10Answers[quiz10Idx];
+      let html = `<div class="q-card"><div class="q-meta"><span class="q-num">Câu ${quiz10Idx+1}</span><span class="q-badge">${q.lesson}</span></div>
+        <div class="q-text">${q.q}</div><div class="options-list">`;
+      q.opts.forEach((o, idx) => {
+        let cls = "opt-btn";
+        if (!quiz10Submitted && chosen === idx) cls += " selected";
+        if (quiz10Submitted) {
+          if (idx === q.ans) cls += " correct";
+          else if (idx === chosen) cls += " wrong";
+        }
+        html += `<button class="${cls}" onclick="quiz10Answers[${quiz10Idx}]=${idx};renderQuiz10();" ${quiz10Submitted?"disabled":""}>
+          <div class="opt-left"><span class="opt-letter">${letters[idx]}</span><span>${o}</span></div></button>`;
+      });
+      html += `</div></div>`;
+      document.getElementById("singleQuiz10Card").innerHTML = html;
+    }
+    function stepQuiz10(d) { quiz10Idx = Math.max(0, Math.min(9, quiz10Idx+d)); renderQuiz10(); }
+    function submitRandom10Quiz() {
+      quiz10Submitted = true;
+      document.getElementById("btnSubmitQuiz10Top").classList.add("hidden");
+      let ok = 0;
+      quiz10Items.forEach((q, i) => { if (quiz10Answers[i] === q.ans) ok++; });
+      document.getElementById("quiz10Score").textContent = `${ok.toFixed(2)} / 10 điểm`;
+      document.getElementById("quiz10Detail").textContent = `Em trả lời đúng ${ok}/10 câu.`;
+      document.getElementById("quiz10ResultBox").classList.remove("hidden");
+      renderQuiz10();
+      sendToAppsScript({ mode: "quiz10", student: currentStudent, correct: ok, total: 10, score: ok, time: new Date().toISOString() }, "quiz10SyncStatus");
+    }
+
+    function renderEssay() {
+      const map = document.getElementById("essayMap");
+      map.innerHTML = "";
+      ESSAYS.forEach((es, i) => {
+        const btn = document.createElement("button");
+        btn.className = "q-dot" + (i === essayIdx ? " current" : "");
+        btn.textContent = i + 1;
+        btn.onclick = () => { essayIdx = i; renderEssay(); };
+        map.appendChild(btn);
+      });
+      document.getElementById("essayCounter").textContent = `Câu ${essayIdx+1} / ${ESSAYS.length}`;
+      document.getElementById("btnPrevEssay").disabled = essayIdx === 0;
+      document.getElementById("btnNextEssay").disabled = essayIdx === ESSAYS.length - 1;
+      const es = ESSAYS[essayIdx];
+      document.getElementById("singleEssayCard").innerHTML = `<div class="essay-card">
+        <div class="essay-title">${es.title}</div>
+        <div class="essay-prompt">${es.prompt}</div>
+        <textarea rows="5" placeholder="Viết bài làm tự luận của em tại đây..." oninput="essayDrafts[${es.id}]=this.value;">${essayDrafts[es.id]||""}</textarea>
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="document.getElementById('eg_${es.id}').classList.toggle('show')">💡 Xem / Ẩn gợi ý đáp án</button>
+          <button class="btn btn-success" onclick="saveEssay(${es.id})">💾 Lưu bài tự luận</button>
+        </div>
+        <div class="essay-guide" id="eg_${es.id}"><strong>Gợi ý đáp án:</strong>${es.guide}</div>
+      </div>`;
+    }
+    function stepEssay(d) { essayIdx = Math.max(0, Math.min(ESSAYS.length-1, essayIdx+d)); renderEssay(); }
+    function saveEssay(id) {
+      sendToAppsScript({ mode: "essay", student: currentStudent, essayId: id, content: essayDrafts[id]||"", time: new Date().toISOString() }, "essaySyncStatus");
+    }
+  </script>
+</body>
+</html>
